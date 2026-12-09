@@ -17,3 +17,15 @@ A small public collection of individually reviewed screenshots from Monitoring T
 - `toast-color.png`: a color notification with HEX, RGB, and HSL values.
 
 The EXE hash is omitted because the referenced executable was not present for independent verification during gallery preparation.
+
+## Documentation tour
+
+Three additional locally rendered images show the real documentation tour highlighting search. They are distinct from the native application screenshots above:
+
+| File | Viewport | Scale | Theme | Language |
+| --- | --- | --- | --- | --- |
+| `docs-tour-1440-dark-en.png` | 1440 × 1000 | 100% | Dark | English |
+| `docs-tour-390-light-both.png` | 390 × 844 | 150% | Light | English and Cantonese |
+| `docs-tour-390-dark-yue.png` | 390 × 844 | 200% | Dark | Cantonese |
+
+The source receipt describes checks for starting, moving next, keyboard back, skipping, Escape, focus restoration, resuming, the dialog accessible name, and completion. It also limits its claim: the full viewport and scale matrix, live deployment, and packaged companion are separate verification work. Receipt revision: `5589fd5f5658c9a062d23c5988ce4a56983b59de`. Image hashes were checked against that receipt before copying.
