@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reviewed screenshots of Monitoring Tools workflows, with concise explanations and source provenance.">
+  <title>Monitoring Tools | Evidence Gallery</title>
+  <style>
+    :root { color-scheme: dark; --bg: #101714; --panel: #1a2420; --line: #33433b; --text: #edf5ef; --muted: #b2c2b8; --accent: #72dab7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at top left, #20362e 0, var(--bg) 42rem); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
+    main { width: min(76rem, calc(100% - 2rem)); margin: 0 auto; padding: 3rem 0 5rem; }
+    header { max-width: 50rem; margin-bottom: 2rem; }
+    h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.05; margin: .4rem 0 1rem; letter-spacing: -.04em; }
+    h2 { margin: 0 0 .5rem; }
+    p { color: var(--muted); }
+    .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: #17211d; margin: 2rem 0; }
+    label { display: grid; gap: .35rem; color: var(--muted); font-size: .9rem; }
+    input, select, button { min-height: 2.8rem; border-radius: .65rem; border: 1px solid #5e7769; background: #111a16; color: var(--text); padding: .55rem .8rem; font: inherit; }
+    input { width: min(28rem, 75vw); }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+    article { overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); }
+    figure { margin: 0; background: #0c110e; }
+    figure img { display: block; width: 100%; height: auto; }
+    .copy { padding: 1rem 1.1rem 1.2rem; }
+    .tag { color: var(--accent); font-size: .85rem; font-weight: 650; }
+    details { border-top: 1px solid var(--line); padding-top: .65rem; }
+    summary { cursor: pointer; color: var(--text); }
+    .provenance { margin-top: 2rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: #17211d; }
+    code { overflow-wrap: anywhere; color: #d2e9dd; }
+    [hidden] { display: none !important; }
+    @media (max-width: 32rem) { main { width: min(100% - 1rem, 76rem); padding-top: 2rem; } .controls { align-items: stretch; } .controls label, .controls input, .controls select, .controls button { width: 100%; } }
+    @media (prefers-reduced-motion: no-preference) { article { transition: border-color .18s ease, transform .18s ease; } article:hover { transform: translateY(-2px); border-color: var(--accent); } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Monitoring Tools · reviewed evidence</div>
+    <h1>See how the workflows fit together</h1>
+    <p>These three inspected images walk through finding an action, setting up connection monitoring, and reading a color notification. Each image comes from the real built application.</p>
+  </header>
+  <section aria-labelledby="browse-title">
+    <h2 id="browse-title">Browse the workflows</h2>
+    <p>Search by task, or choose a workflow type. The cards update as you change either control.</p>
+    <div class="controls">
+      <label>Search workflows<input id="search" type="search" placeholder="Try “connection” or “color”" autocomplete="off"></label>
+      <label>Workflow type<select id="category"><option value="all">All workflows</option><option value="navigation">Find an action</option><option value="setup">Configure monitoring</option><option value="feedback">Read a notification</option></select></label>
+      <button id="reset" type="button">Reset filters</button>
+      <span id="result-count" role="status" aria-live="polite">3 workflows shown</span>
+    </div>
+    <div class="grid" id="cards">
+      <article data-category="navigation" data-search="command palette search commands pages settings navigation">
+        <figure><img src="assets/command-palette.png" alt="A command palette lists pages such as Overview, Activity, Clipboard history, Network and DNS, and Game mode, with a search field and keyboard guidance."></figure>
+        <div class="copy"><div class="tag">Find an action</div><h3>Search across commands and pages</h3><p>The palette brings navigation and actions into one searchable view, with keyboard guidance visible at the bottom.</p><details><summary>What this image shows</summary><p>The search field, regex builder entry point, page results, selection state, and keyboard controls in the built application.</p></details></div>
+      </article>
+      <article data-category="setup" data-search="setup connection internet watch public ip alert wizard">
+        <figure><img src="assets/setup-connection.png" alt="The setup wizard's Internet watch step shows connection-loss alerts and public IP monitoring toggles, with Back and Next controls."></figure>
+        <div class="copy"><div class="tag">Configure monitoring</div><h3>Choose connection alerts</h3><p>The setup flow explains what each monitoring option does and keeps progress and navigation visible.</p><details><summary>What this image shows</summary><p>Step 4 of 8, the Internet watch explanation, two configurable options, and Back and Next controls.</p></details></div>
+      </article>
+      <article data-category="feedback" data-search="toast color notification hex rgb hsl clipboard">
+        <figure><img src="assets/toast-color.png" alt="A color notification displays a mint swatch and its HEX, RGB, and HSL values."></figure>
+        <div class="copy"><div class="tag">Read a notification</div><h3>Inspect copied color values</h3><p>The notification presents the same color in three common formats, so the useful value is easy to pick out.</p><details><summary>What this image shows</summary><p>A color swatch, HEX value, RGB value, HSL value, and a progress indicator.</p></details></div>
+      </article>
+    </div>
+  </section>
+  <section class="provenance" aria-labelledby="source-title">
+    <h2 id="source-title">Source and review</h2>
+    <p>Built from source revision <code>f5f0812c1e9d382af015f24ddbb8f868c5d5f178</code>. The source receipt records the capture route as <code>cheap-lowlevel-headless</code>. Capture date and timezone are unavailable from validated provenance. Only the three images on this page were individually reviewed; other local captures are not represented here.</p>
+  </section>
+</main>
+<script>
+  const search = document.querySelector('#search');
+  const category = document.querySelector('#category');
+  const reset = document.querySelector('#reset');
+  const cards = [...document.querySelectorAll('#cards article')];
+  const count = document.querySelector('#result-count');
+  function update() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const selected = category.value;
+    let visible = 0;
+    for (const card of cards) {
+      const match = (selected === 'all' || card.dataset.category === selected) && (!query || card.dataset.search.includes(query));
+      card.hidden = !match;
+      if (match) visible++;
+    }
+    count.textContent = `${visible} workflow${visible === 1 ? '' : 's'} shown`;
+  }
+  search.addEventListener('input', update);
+  category.addEventListener('change', update);
+  reset.addEventListener('click', () => { search.value = ''; category.value = 'all'; update(); search.focus(); });
+</script>
+</body>
+</html>
