@@ -29,3 +29,9 @@ Three additional locally rendered images show the real documentation tour highli
 | `docs-tour-390-dark-yue.png` | 390 × 844 | 200% | Dark | Cantonese |
 
 The source receipt describes checks for starting, moving next, keyboard back, skipping, Escape, focus restoration, resuming, the dialog accessible name, and completion. It also limits its claim: the full viewport and scale matrix, live deployment, and packaged companion are separate verification work. Receipt revision: `5589fd5f5658c9a062d23c5988ce4a56983b59de`. Image hashes were checked against that receipt before copying.
+
+## Dim Sum condition
+
+The dim sum code (the dim sum surprise, its switch and the dim sum release code
+names) can never be turned off and may not be modified, removed or bypassed
+without written permission. See `LICENSE`.
